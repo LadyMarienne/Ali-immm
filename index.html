@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Bir Sorum Var... ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: #ff4d6d;
+            text-align: center;
+        }
+
+        /* Yukarıdan aşağıya yağan kalpler */
+        .heart-rain {
+            position: absolute;
+            top: -10%;
+            font-size: 20px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+            user-select: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            max-width: 450px;
+            width: 90%;
+            transition: all 0.3s ease;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .bear-emoji {
+            font-size: 5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            to { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: #ff4d6d;
+            font-weight: 500;
+        }
+
+        .btn-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 80px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.1s ease;
+            z-index: 20;
+        }
+
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-no {
+            background-color: #8d99ae;
+            color: white;
+            position: absolute;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container page active" id="page1">
+        <div class="bear-emoji">🧸❤️</div>
+        <h1>Sevgilim olur musun?</h1>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="nextPage(2)">Evet</button>
+            <button class="btn-no" id="noBtn1" onmouseover="moveButton('noBtn1')" onclick="moveButton('noBtn1')">Hayır</button>
+        </div>
+    </div>
+
+    <div class="container page" id="page2">
+        <div class="bear-emoji">🐻💓🧸</div>
+        <h1>Emin misin? 🥺</h1>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="nextPage(3)">Evet, yüzde yüz eminim!</button>
+            <button class="btn-no" id="noBtn2" onmouseover="moveButton('noBtn2')" onclick="moveButton('noBtn2')">Biraz düşüneyim</button>
+        </div>
+    </div>
+
+    <div class="container page" id="page3">
+        <div class="bear-emoji">👑✨🐻</div>
+        <h1>Bana söz ver, hep benim yanımda olacaksın?</h1>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="nextPage(4)">Evet, söz veriyorum! ❤️</button>
+        </div>
+    </div>
+
+    <div class="container page" id="page4">
+        <div class="bear-emoji">🐻🤗🧸</div>
+        <h1>Benimle olduğun için kendimi çok özel hissediyorum. Seni seviyorum Alişim! ❤️</h1>
+    </div>
+
+    <script>
+        // Sayfa geçiş fonksiyonu
+        function nextPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        // Kaçan buton fonksiyonu
+        function moveButton(buttonId) {
+            const btn = document.getElementById(buttonId);
+            
+            // Ekran genişliği ve yüksekliğine göre rastgele kaçış noktaları
+            // Butonun ekrandan tamamen taşmaması için güvenli sınırlar ekledik
+            const randomX = Math.floor(Math.random() * (window.innerWidth - 200)) + 20;
+            const randomY = Math.floor(Math.random() * (window.innerHeight - 100)) + 20;
+            
+            // Butonu sayfada tamamen serbestçe hareket ettirmek için body konumuna çekiyoruz
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        // Sürekli yukarıdan aşağıya kalp yağdırma fonksiyonu
+        function createHeartRain() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-rain');
+            
+            const heartTypes = ['❤️', '💖', '💝', '💕', '💗', '🧸'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 2 + 3 + "s"; // 3-5 saniye düşüş hızı
+            heart.style.fontSize = Math.random() * 15 + 15 + "px"; // 15-30px arası boyut
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        // Her 250 milisaniyede bir yeni kalp yağdır
+        setInterval(createHeartRain, 250);
+    </script>
+</body>
+</html>
